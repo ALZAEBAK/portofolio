@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CodeCraft CV | Full-Stack Developer</title>
+    <meta name="description" content="Professional CV portfolio showcasing full-stack development expertise with innovative animations and modern design">
+    <meta name="keywords" content="full-stack developer, programming, web development, software engineer, CV portfolio">
+    <meta name="author" content="Professional Developer">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'code-blue': '#2563eb',
+                        'code-green': '#10b981',
+                        'code-purple': '#8b5cf6',
+                        'dark-bg': '#0f172a',
+                        'terminal-bg': '#1e293b',
+                        'terminal-text': '#94a3b8',
+                        'neon-blue': '#00f3ff',
+                        'neon-green': '#00ff88',
+                        'neon-purple': '#b026ff'
+                    },
+                    fontFamily: {
+                        'mono': ['"Fira Code"', 'monospace'],
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                        'terminal-typing': 'terminal-typing 3.5s steps(40, end)',
+                        'float': 'float 6s ease-in-out infinite',
+                        'code-scroll': 'code-scroll 20s linear infinite',
+                        'neon-flicker': 'neon-flicker 1.5s infinite alternate',
+                        'matrix-rain': 'matrix-rain 15s linear infinite'
+                    },
+                    keyframes: {
+                        'pulse-glow': {
+                            '0%, 100%': { 'box-shadow': '0 0 5px #00f3ff, 0 0 10px #00f3ff, 0 0 15px #00f3ff' },
+                            '50%': { 'box-shadow': '0 0 10px #00f3ff, 0 0 20px #00f3ff, 0 0 30px #00f3ff' }
+                        },
+                        'terminal-typing': {
+                            'from': { width: '0' },
+                            'to': { width: '100%' }
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        'code-scroll': {
+                            '0%': { transform: 'translateY(0)' },
+                            '100%': { transform: 'translateY(-50%)' }
+                        },
+                        'neon-flicker': {
+                            '0%, 18%, 22%, 25%, 53%, 57%, 100%': { 
+                                'text-shadow': '0 0 4px #fff, 0 0 11px #fff, 0 0 19px #fff, 0 0 40px #00f3ff, 0 0 80px #00f3ff, 0 0 90px #00f3ff, 0 0 100px #00f3ff, 0 0 150px #00f3ff'
+                            },
+                            '20%, 24%, 55%': { 
+                                'text-shadow': 'none'
+                            }
+                        },
+                        'matrix-rain': {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            background-color: #0f172a;
+            overflow-x: hidden;
+            position: relative;
+            min-width: 320px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        /* Responsive: containers and sections */
+        @media (max-width: 640px) {
+            .container { padding-left: 1rem; padding-right: 1rem; }
+            .workflow-step { font-size: 0.7rem; padding: 0.35rem 0.5rem; }
+            .workflow-arrow { font-size: 0.6rem; }
+        }
+        @media (min-width: 641px) and (max-width: 1024px) {
+            .container { padding-left: 1.25rem; padding-right: 1.25rem; }
+        }
+        /* Touch-friendly minimum sizes on touch devices */
+        @media (hover: none) {
+            .contact-btn, .msg-type-btn, button[type="submit"], .nav-link-hover { min-height: 44px; min-width: 44px; }
+        }
+        
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 #00ff88;
+            clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: 1px 0 #b026ff;
+            clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%); }
+            20% { clip-path: polygon(0 15%, 100% 15%, 100% 40%, 0 40%); }
+            40% { clip-path: polygon(0 45%, 100% 45%, 100% 60%, 0 60%); }
+            60% { clip-path: polygon(0 65%, 100% 65%, 100% 80%, 0 80%); }
+            80% { clip-path: polygon(0 85%, 100% 85%, 100% 95%, 0 95%); }
+            100% { clip-path: polygon(0 0, 100% 0, 100% 5%, 0 5%); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%); }
+            20% { clip-path: polygon(0 25%, 100% 25%, 100% 55%, 0 55%); }
+            40% { clip-path: polygon(0 5%, 100% 5%, 100% 25%, 0 25%); }
+            60% { clip-path: polygon(0 75%, 100% 75%, 100% 85%, 0 85%); }
+            80% { clip-path: polygon(0 15%, 100% 15%, 100% 35%, 0 35%); }
+            100% { clip-path: polygon(0 85%, 100% 85%, 100% 100%, 0 100%); }
+        }
+        
+        .terminal-window {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid #334155;
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.1);
+        }
+        
+        .terminal-header {
+            background: #334155;
+            border-bottom: 1px solid #475569;
+        }
+        
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-left: 4px solid #00f3ff;
+            font-family: 'Fira Code', monospace;
+            overflow-x: auto;
+        }
+        
+        .skill-bar {
+            background: #334155;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .skill-fill {
+            height: 100%;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .hover-glow {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-glow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 243, 255, 0.2);
+        }
+        
+        /* روابط التنقل: ترتفع وتتوهج بدون مستطيل */
+        .nav-link-hover {
+            transition: all 0.3s ease;
+        }
+        .nav-link-hover:hover {
+            transform: translateY(-4px);
+            text-shadow: 0 0 8px currentColor, 0 0 16px currentColor;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            animation: terminal-typing 3.5s steps(40, end);
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .neon-border {
+            border: 2px solid transparent;
+            background: linear-gradient(#0f172a, #0f172a) padding-box,
+                        linear-gradient(90deg, #00f3ff, #b026ff, #00ff88) border-box;
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 5px #00f3ff, 0 0 10px #00f3ff;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #00f3ff, #00ff88, #b026ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: gradient 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* Hero terminal reveal after matrix animation */
+        #hero-terminal-content.ready {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #hero-terminal-content .terminal-line {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        #hero-terminal-content .terminal-line.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-card {
+            position: relative;
+            z-index: 20;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.04);
+            box-shadow: 0 18px 45px rgba(0, 243, 255, 0.2);
+            border-color: rgba(0, 243, 255, 0.45);
+            z-index: 30;
+        }
+
+        .pixel-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(3px);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .projects-dim .pixel-overlay {
+            opacity: 1;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border-radius: 0.75rem;
+            padding: 0.85rem 1.5rem;
+            border: 1px solid #1f2937;
+            background-color: #020617;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .contact-btn i {
+            font-size: 1.1rem;
+        }
+        .btn-email:hover {
+            background-color: #1d4ed8;
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.8);
+            animation: neon-flicker 1.2s infinite alternate;
+        }
+        .btn-whatsapp:hover {
+            background-color: #16a34a;
+            box-shadow: 0 0 15px rgba(22, 163, 74, 0.8);
+            animation: neon-flicker 1.2s infinite alternate;
+        }
+        .btn-github:hover {
+            background-color: #6b21a8;
+            box-shadow: 0 0 15px rgba(107, 33, 168, 0.8);
+            animation: neon-flicker 1.2s infinite alternate;
+        }
+
+        /* How I Work workflow steps */
+        .workflow-step {
+            padding: 0.4rem 0.65rem;
+            border-radius: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            background: rgba(15, 23, 42, 0.8);
+            color: #e2e8f0;
+            white-space: nowrap;
+        }
+        .workflow-step.active {
+            background: rgba(0, 243, 255, 0.15);
+            color: #00f3ff;
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.25);
+        }
+        .workflow-arrow {
+            color: #64748b;
+            font-size: 0.7rem;
+        }
+        .contact-form-input {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 0.6rem 0.75rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .contact-form-input:focus {
+            outline: none;
+            border-color: #00f3ff;
+            box-shadow: 0 0 0 2px rgba(0, 243, 255, 0.2);
+        }
+        .contact-form-input::placeholder {
+            color: #64748b;
+        }
+        .msg-type-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .msg-type-btn.active {
+            background: linear-gradient(135deg, #00f3ff 0%, #00ff88 100%);
+            color: #0f172a;
+            border: none;
+        }
+        .msg-type-btn:not(.active) {
+            background: transparent;
+            border: 1px solid #475569;
+            color: #94a3b8;
+        }
+        .msg-type-btn:not(.active):hover {
+            border-color: #00f3ff;
+            color: #00f3ff;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-100">
+    <div class="pixel-overlay"></div>
+    <!-- Matrix Rain Background -->
+    <div class="matrix-bg">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-0 left-1/4 w-px h-full bg-gradient-to-b from-transparent via-green-500 to-transparent animate-matrix-rain"></div>
+            <div class="absolute top-0 left-1/2 w-px h-full bg-gradient-to-b from-transparent via-blue-500 to-transparent animate-matrix-rain" style="animation-delay: 2s"></div>
+            <div class="absolute top-0 left-3/4 w-px h-full bg-gradient-to-b from-transparent via-purple-500 to-transparent animate-matrix-rain" style="animation-delay: 4s"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 bg-dark-bg/90 backdrop-blur-md border-b border-gray-800">
+        <nav class="container mx-auto px-4 sm:px-6 py-3 sm:py-4">
+            <div class="flex justify-between items-center">
+                <div class="glitch-text" data-text="<CodeCraft/>">
+                    <span class="text-xl sm:text-2xl font-bold font-mono text-white">&lt;<span class="text-code-blue">CodeCraft</span>/&gt;</span>
+                </div>
+                
+                <div class="hidden md:flex flex-wrap items-center justify-end gap-x-3 lg:gap-x-6">
+                    <a href="#home" class="nav-link-hover text-terminal-text hover:text-neon-blue transition-colors duration-300 font-medium" onclick="smoothScroll(event)">Home</a>
+                    <a href="#services" class="nav-link-hover text-terminal-text hover:text-neon-green transition-colors duration-300 font-medium" onclick="smoothScroll(event)">Services</a>
+                    <a href="#projects" class="nav-link-hover text-terminal-text hover:text-neon-purple transition-colors duration-300 font-medium" onclick="smoothScroll(event)">Projects</a>
+                    <a href="#about" class="nav-link-hover text-terminal-text hover:text-neon-blue transition-colors duration-300 font-medium" onclick="smoothScroll(event)">About Me</a>
+                    <a href="#skills" class="nav-link-hover text-terminal-text hover:text-neon-green transition-colors duration-300 font-medium" onclick="smoothScroll(event)">Technical Skills</a>
+                    <a href="#contact" class="nav-link-hover text-terminal-text hover:text-neon-purple transition-colors duration-300 font-medium" onclick="smoothScroll(event)">Contact</a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-terminal-text hover:text-neon-blue transition-colors">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden mt-4 hidden">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="nav-link-hover text-terminal-text hover:text-neon-blue transition-colors" onclick="smoothScroll(event)">Home</a>
+                    <a href="#services" class="nav-link-hover text-terminal-text hover:text-neon-green transition-colors" onclick="smoothScroll(event)">Services</a>
+                    <a href="#projects" class="nav-link-hover text-terminal-text hover:text-neon-purple transition-colors" onclick="smoothScroll(event)">Projects</a>
+                    <a href="#about" class="nav-link-hover text-terminal-text hover:text-neon-blue transition-colors" onclick="smoothScroll(event)">About Me</a>
+                    <a href="#skills" class="nav-link-hover text-terminal-text hover:text-neon-green transition-colors" onclick="smoothScroll(event)">Technical Skills</a>
+                    <a href="#contact" class="nav-link-hover text-terminal-text hover:text-neon-purple transition-colors" onclick="smoothScroll(event)">Contact</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-16 sm:pt-20">
+        <div class="container mx-auto px-4 sm:px-6 py-10 sm:py-16">
+            <div class="flex flex-col items-center gap-12">
+                <div class="relative floating-element flex items-center justify-center">
+                    <div class="relative">
+                        <div class="w-48 h-48 sm:w-60 sm:h-60 md:w-72 md:h-72 rounded-full bg-gradient-to-tr from-code-blue/40 via-code-purple/40 to-code-green/40 p-[3px] flex items-center justify-center shadow-[0_0_40px_rgba(0,243,255,0.25)]">
+                            <img 
+                                src="./WhatsApp Image 2026-03-11 at 7.35.15 PM.jpeg" 
+                                alt="Portrait of Nawar Al Arbeed" 
+                                class="w-full h-full rounded-full object-cover"
+                                loading="eager"
+                                decoding="async"
+                                fetchpriority="high"
+                            />
+                        </div>
+                        
+                        <div class="absolute -bottom-6 sm:-bottom-8 left-1/2 -translate-x-1/2 bg-terminal-bg px-3 py-2 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl shadow-xl neon-border flex items-center space-x-2 sm:space-x-3">
+                            <div class="w-2.5 h-2.5 sm:w-3 sm:h-3 bg-neon-green rounded-full animate-pulse"></div>
+                            <span class="font-mono text-xs sm:text-sm">Currently coding...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative w-full max-w-4xl mx-2 sm:mx-0">
+                    <div class="terminal-window rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 animate-pulse-glow relative overflow-hidden">
+                        <div class="terminal-header rounded-t-lg px-4 py-2 mb-6">
+                            <div class="flex space-x-2">
+                                <div class="terminal-dot bg-red-500"></div>
+                                <div class="terminal-dot bg-yellow-500"></div>
+                                <div class="terminal-dot bg-green-500"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Matrix rain canvas -->
+                        <canvas id="hero-matrix-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+                        <!-- Real terminal content revealed after animation -->
+                        <div id="hero-terminal-content" class="relative opacity-0 translate-y-6 transition-all duration-700">
+                            <div class="font-mono space-y-4">
+                                <div class="text-code-green terminal-line">$ whoami</div>
+                                <div class="text-white text-2xl sm:text-3xl md:text-4xl font-bold mb-1 gradient-text terminal-line">
+                                    Nawar Al Arbeed
+                                </div>
+                                <div class="text-terminal-text text-sm md:text-base terminal-line">
+                                    Mechatronics Engineer • Vibe Coder • AI Agent Builder
+                                </div>
+                                
+                                <div class="text-code-green mt-4 terminal-line">$ cat bio.txt</div>
+                                <div class="text-terminal-text text-lg leading-relaxed terminal-line">
+                                    I craft immersive digital experiences across web, mobile, and desktop.
+                                    Clean architecture, expressive interfaces, and useful AI agents are at the core of my work.
+                                </div>
+                                <div class="text-terminal-text text-sm mt-2 terminal-line">
+                                    <span class="text-code-green">role@nowar:</span>
+                                    <span>I&apos;m currently vibing as </span>
+                                    <span id="role-rotator" class="text-neon-blue font-bold"></span>
+                                </div>
+                                
+                                <div class="text-code-green mt-6 terminal-line">$ ./cta.sh</div>
+                                <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-4 terminal-line">
+                                    <a href="#contact" onclick="smoothScroll(event)" class="neon-border px-5 py-3 sm:px-6 rounded-lg font-medium hover:bg-code-blue/10 transition-all duration-300 hover-glow inline-flex items-center justify-center min-h-[44px]">
+                                        <i class="fas fa-envelope mr-2"></i>Contact Me
+                                    </a>
+                                    <a href="#projects" onclick="smoothScroll(event)" class="border border-gray-700 px-5 py-3 sm:px-6 rounded-lg font-medium hover:bg-gray-800 transition-all duration-300 hover-glow inline-flex items-center justify-center min-h-[44px]">
+                                        <i class="fas fa-folder-open mr-2"></i>View My Work
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -top-6 -right-6 w-24 h-24 bg-code-purple/10 rounded-full animate-pulse"></div>
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-code-blue/10 rounded-full animate-pulse" style="animation-delay: 1s"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Freelancer) -->
+    <section id="services" class="py-12 sm:py-16 lg:py-20 bg-terminal-bg/50">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 gradient-text">Services</h2>
+                <p class="text-terminal-text text-base sm:text-lg max-w-3xl mx-auto px-2">What I offer as a freelancer</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <div class="terminal-window rounded-xl sm:rounded-2xl p-5 sm:p-8 hover-glow text-center">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-code-blue/20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <i class="fas fa-laptop-code text-xl sm:text-2xl text-neon-blue"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold mb-2">Full‑Stack Web Development</h3>
+                    <p class="text-terminal-text">From landing pages to complex dashboards using modern stacks and pixel‑perfect UI.</p>
+                </div>
+                <div class="terminal-window rounded-xl sm:rounded-2xl p-5 sm:p-8 hover-glow text-center">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-code-green/20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <i class="fas fa-mobile-alt text-xl sm:text-2xl text-neon-green"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold mb-2">Mobile Development</h3>
+                    <p class="text-terminal-text">Cross‑platform mobile apps that feel native and fast on both iOS and Android.</p>
+                </div>
+                <div class="terminal-window rounded-xl sm:rounded-2xl p-5 sm:p-8 hover-glow text-center">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-code-purple/20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <i class="fas fa-desktop text-xl sm:text-2xl text-neon-purple"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold mb-2">Desktop & AI Agents</h3>
+                    <p class="text-terminal-text">Desktop tools and AI agents that automate workflows and create a unique vibe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-12 sm:py-16 lg:py-20">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 gradient-text">Featured Projects</h2>
+                <p class="text-terminal-text text-base sm:text-lg max-w-3xl mx-auto px-2">Showcasing my best work within my core specialization</p>
+            </div>
+            <div id="projects-grid" class="flex flex-wrap justify-center gap-6 sm:gap-8">
+                <a href="https://tokko.webflow.io/" target="_blank" rel="noopener noreferrer" class="group terminal-window rounded-2xl overflow-hidden hover-glow project-card border border-gray-800 w-full md:w-1/2 lg:w-1/3 max-w-sm mx-auto">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-code-blue/40 via-code-purple/40 to-code-green/40 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center">
+                            <span class="text-2xl font-bold gradient-text">Tokko</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="inline-block px-3 py-1 bg-neon-blue/20 text-neon-blue rounded-full text-xs font-medium">Webflow</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Tokko – Modern SaaS Experience</h3>
+                        <p class="text-terminal-text mb-2 text-sm">High‑vibe marketing website with bold layout and clean interactions.</p>
+                        <span class="inline-flex items-center text-sm text-neon-blue">
+                            View live project <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="https://proforma-db.webflow.io/" target="_blank" rel="noopener noreferrer" class="group terminal-window rounded-2xl overflow-hidden hover-glow project-card border border-gray-800 w-full md:w-1/2 lg:w-1/3 max-w-sm mx-auto">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-code-green/40 via-code-blue/40 to-code-purple/40 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center">
+                            <span class="text-2xl font-bold gradient-text">Proforma</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="inline-block px-3 py-1 bg-neon-green/20 text-neon-green rounded-full text-xs font-medium">Dashboard</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Proforma – Finance Dashboard</h3>
+                        <p class="text-terminal-text mb-2 text-sm">Data‑driven UI for financial insights and performance tracking.</p>
+                        <span class="inline-flex items-center text-sm text-neon-blue">
+                            View live project <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="https://solflare-5d13f5.webflow.io/" target="_blank" rel="noopener noreferrer" class="group terminal-window rounded-2xl overflow-hidden hover-glow project-card border border-gray-800 w-full md:w-1/2 lg:w-1/3 max-w-sm mx-auto">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-amber-500/40 via-code-purple/40 to-code-blue/40 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center">
+                            <span class="text-2xl font-bold gradient-text">Solflare</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="inline-block px-3 py-1 bg-neon-purple/20 text-neon-purple rounded-full text-xs font-medium">Creative</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Solflare – Creative Landing</h3>
+                        <p class="text-terminal-text mb-2 text-sm">Cinematic hero, flowing gradients, and smooth scroll experience.</p>
+                        <span class="inline-flex items-center text-sm text-neon-blue">
+                            View live project <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="https://terravia.webflow.io/" target="_blank" rel="noopener noreferrer" class="group terminal-window rounded-2xl overflow-hidden hover-glow project-card border border-gray-800 w-full md:w-1/2 lg:w-1/3 max-w-sm mx-auto">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-emerald-500/40 via-code-blue/40 to-code-purple/40 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center">
+                            <span class="text-2xl font-bold gradient-text">Terravia</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="inline-block px-3 py-1 bg-neon-green/20 text-neon-green rounded-full text-xs font-medium">Brand Site</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Terravia – Nature Brand</h3>
+                        <p class="text-terminal-text mb-2 text-sm">Soft layouts and earthy gradients for a calm, premium feel.</p>
+                        <span class="inline-flex items-center text-sm text-neon-blue">
+                            View live project <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="https://brixsa.webflow.io/" target="_blank" rel="noopener noreferrer" class="group terminal-window rounded-2xl overflow-hidden hover-glow project-card border border-gray-800 w-full md:w-1/2 lg:w-1/3 max-w-sm mx-auto">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-code-blue/40 via-sky-500/40 to-code-green/40 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center">
+                            <span class="text-2xl font-bold gradient-text">Brixsa</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="inline-block px-3 py-1 bg-neon-blue/20 text-neon-blue rounded-full text-xs font-medium">Corporate</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Brixsa – Corporate Presence</h3>
+                        <p class="text-terminal-text mb-2 text-sm">Polished layout for professional brands and service companies.</p>
+                        <span class="inline-flex items-center text-sm text-neon-blue">
+                            View live project <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Extra projects (hidden until "View All Projects" is clicked) -->
+                <a href="https://arvynx.webflow.io/" target="_blank" rel="noopener noreferrer" class="group terminal-window rounded-2xl overflow-hidden hover-glow project-card extra-project hidden border border-gray-800 w-full md:w-1/2 lg:w-1/3 max-w-sm mx-auto">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-fuchsia-500/40 via-code-purple/40 to-code-blue/40 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center">
+                            <span class="text-2xl font-bold gradient-text">Arvynx</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="inline-block px-3 py-1 bg-neon-purple/20 text-neon-purple rounded-full text-xs font-medium">Portfolio</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Arvynx – Bold Portfolio</h3>
+                        <p class="text-terminal-text mb-2 text-sm">Energetic layout to showcase creative and tech projects.</p>
+                        <span class="inline-flex items-center text-sm text-neon-blue">
+                            View live project <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="https://rolixy.webflow.io/" target="_blank" rel="noopener noreferrer" class="group terminal-window rounded-2xl overflow-hidden hover-glow project-card extra-project hidden border border-gray-800 w-full md:w-1/2 lg:w-1/3 max-w-sm mx-auto">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-orange-500/40 via-code-blue/40 to-code-green/40 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center">
+                            <span class="text-2xl font-bold gradient-text">Rolixy</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="inline-block px-3 py-1 bg-neon-blue/20 text-neon-blue rounded-full text-xs font-medium">Agency</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Rolixy – Agency Template</h3>
+                        <p class="text-terminal-text mb-2 text-sm">Multi‑section agency site with smooth scrolling experience.</p>
+                        <span class="inline-flex items-center text-sm text-neon-blue">
+                            View live project <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="https://bungee-pro.webflow.io/" target="_blank" rel="noopener noreferrer" class="group terminal-window rounded-2xl overflow-hidden hover-glow project-card extra-project hidden border border-gray-800 w-full md:w-1/2 lg:w-1/3 max-w-sm mx-auto">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-yellow-500/40 via-code-purple/40 to-code-blue/40 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center">
+                            <span class="text-2xl font-bold gradient-text">Bungee Pro</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="inline-block px-3 py-1 bg-neon-green/20 text-neon-green rounded-full text-xs font-medium">Product</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Bungee Pro – Product Site</h3>
+                        <p class="text-terminal-text mb-2 text-sm">High‑energy product storytelling with bold typography.</p>
+                        <span class="inline-flex items-center text-sm text-neon-blue">
+                            View live project <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="https://cinemaflowtemplate.webflow.io/" target="_blank" rel="noopener noreferrer" class="group terminal-window rounded-2xl overflow-hidden hover-glow project-card extra-project hidden border border-gray-800 w-full md:w-1/2 lg:w-1/3 max-w-sm mx-auto">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-red-600/40 via-code-purple/40 to-code-blue/40 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center">
+                            <span class="text-2xl font-bold gradient-text">CinemaFlow</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="inline-block px-3 py-1 bg-neon-purple/20 text-neon-purple rounded-full text-xs font-medium">Media</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">CinemaFlow – Film Platform</h3>
+                        <p class="text-terminal-text mb-2 text-sm">Dark cinematic interface for video and streaming platforms.</p>
+                        <span class="inline-flex items-center text-sm text-neon-blue">
+                            View live project <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="https://awsatemplate.webflow.io/" target="_blank" rel="noopener noreferrer" class="group terminal-window rounded-2xl overflow-hidden hover-glow project-card extra-project hidden border border-gray-800 w-full md:w-1/2 lg:w-1/3 max-w-sm mx-auto">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-sky-500/40 via-code-blue/40 to-code-green/40 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center">
+                            <span class="text-2xl font-bold gradient-text">Awsa</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="inline-block px-3 py-1 bg-neon-blue/20 text-neon-blue rounded-full text-xs font-medium">Business</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Awsa – Business Template</h3>
+                        <p class="text-terminal-text mb-2 text-sm">Balanced layout for modern companies and SaaS products.</p>
+                        <span class="inline-flex items-center text-sm text-neon-blue">
+                            View live project <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                        </span>
+                    </div>
+                </a>
+            </div>
+            <div class="text-center mt-8 sm:mt-12 px-2">
+                <button id="view-all-projects-btn" type="button" class="neon-border px-6 py-3 sm:px-8 rounded-lg font-medium hover:bg-code-blue/10 transition-all duration-300 inline-block hover-glow min-h-[44px]">
+                    <i class="fas fa-code-branch mr-2"></i>View All Projects
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-12 sm:py-16 lg:py-20 bg-terminal-bg/50">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 gradient-text">About Me</h2>
+                <p class="text-terminal-text text-base sm:text-lg max-w-3xl mx-auto px-2">A quick overview of my background and capabilities</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <div class="terminal-window rounded-2xl p-8 hover-glow text-center">
+                    <div class="w-20 h-20 bg-code-blue/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-project-diagram text-3xl text-neon-blue"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-white">Total Projects</h3>
+                    <p class="text-4xl font-bold gradient-text mb-1">50+</p>
+                    <p class="text-terminal-text">Projects completed successfully</p>
+                </div>
+                <div class="terminal-window rounded-2xl p-8 hover-glow text-center">
+                    <div class="w-20 h-20 bg-code-green/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-briefcase text-3xl text-neon-green"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-white">Years of Experience</h3>
+                    <p class="text-4xl font-bold gradient-text mb-1">5+</p>
+                    <p class="text-terminal-text">Years of professional experience</p>
+                </div>
+                <div class="terminal-window rounded-2xl p-8 hover-glow">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-code-purple/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-language text-3xl text-neon-purple"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-white">Languages</h3>
+                    </div>
+                    <ul class="space-y-3 text-left">
+                        <li class="flex justify-between items-center border-b border-gray-700 pb-2">
+                            <span class="text-terminal-text">Arabic</span>
+                            <span class="text-neon-blue text-sm font-medium">Native</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-gray-700 pb-2">
+                            <span class="text-terminal-text">English</span>
+                            <span class="text-neon-green text-sm font-medium">Professional</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span class="text-terminal-text">French</span>
+                            <span class="text-neon-purple text-sm font-medium">Intermediate</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="py-12 sm:py-16 lg:py-20">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 gradient-text">Technical Skills</h2>
+                <p class="text-terminal-text text-base sm:text-lg max-w-3xl mx-auto px-2">Core skills, tools, and specializations</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div class="terminal-window rounded-2xl p-8 hover-glow">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-code-blue/20 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-star text-2xl text-neon-blue"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Core Skills</h3>
+                    </div>
+                    <p class="text-terminal-text text-sm mb-4">Primary design and development skills</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-neon-green mr-2"></i> Vibe‑driven UI/UX Design</li>
+                        <li class="flex items-center"><i class="fas fa-check text-neon-green mr-2"></i> Full‑Stack Web (React, Vue, TypeScript, Node.js)</li>
+                        <li class="flex items-center"><i class="fas fa-check text-neon-green mr-2"></i> Mobile & Desktop App Development</li>
+                        <li class="flex items-center"><i class="fas fa-check text-neon-green mr-2"></i> RESTful & Real‑time APIs</li>
+                        <li class="flex items-center"><i class="fas fa-check text-neon-green mr-2"></i> AI‑assisted Product Design</li>
+                    </ul>
+                </div>
+                <div class="terminal-window rounded-2xl p-8 hover-glow">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-code-green/20 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-tools text-2xl text-neon-green"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Tools & Software</h3>
+                    </div>
+                    <p class="text-terminal-text text-sm mb-4">Tools I use daily</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-neon-green mr-2"></i> Figma</li>
+                        <li class="flex items-center"><i class="fas fa-check text-neon-green mr-2"></i> VS Code / Cursor</li>
+                        <li class="flex items-center"><i class="fas fa-check text-neon-green mr-2"></i> Git & GitHub</li>
+                        <li class="flex items-center"><i class="fas fa-check text-neon-green mr-2"></i> Framer / Relume</li>
+                        <li class="flex items-center"><i class="fas fa-check text-neon-green mr-2"></i> Tailwind CSS</li>
+                    </ul>
+                </div>
+                <div class="terminal-window rounded-2xl p-8 hover-glow">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-code-purple/20 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-bolt text-2xl text-neon-purple"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Specializations</h3>
+                    </div>
+                    <p class="text-terminal-text text-sm mb-4">Specific areas of focus</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-neon-green mr-2"></i> AI Agents & Automation</li>
+                        <li class="flex items-center"><i class="fas fa-check text-neon-green mr-2"></i> High‑vibe Developer Experiences</li>
+                        <li class="flex items-center"><i class="fas fa-check text-neon-green mr-2"></i> Performance & SEO‑friendly Architectures</li>
+                        <li class="flex items-center"><i class="fas fa-check text-neon-green mr-2"></i> Cloud‑ready Full‑Stack Systems</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section: How I Work + Contact Form -->
+    <section id="contact" class="py-12 sm:py-16 lg:py-20">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 gradient-text">Contact</h2>
+                <p class="text-terminal-text text-base sm:text-lg max-w-3xl mx-auto px-2">Get in touch for inquiries and collaboration</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto">
+                <!-- Left: How I Work -->
+                <div class="terminal-window rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 hover-glow border border-gray-800">
+                    <h3 class="text-xl sm:text-2xl font-bold text-center mb-6 sm:mb-8 gradient-text">How I Work?</h3>
+                    <!-- Workflow steps -->
+                    <div class="flex flex-wrap items-center justify-center gap-1 mb-2">
+                        <span class="workflow-step active">Consultation</span>
+                        <i class="fas fa-arrow-right workflow-arrow mx-0.5"></i>
+                        <span class="workflow-step">Planning</span>
+                        <i class="fas fa-arrow-right workflow-arrow mx-0.5"></i>
+                        <span class="workflow-step">Development</span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-1 mb-10">
+                        <span class="workflow-step">Testing</span>
+                        <i class="fas fa-arrow-right workflow-arrow mx-0.5"></i>
+                        <span class="workflow-step">Deployment</span>
+                        <i class="fas fa-arrow-right workflow-arrow mx-0.5"></i>
+                        <span class="workflow-step">Support</span>
+                    </div>
+                    <!-- Principles -->
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-neon-blue/20 flex items-center justify-center"><i class="fas fa-check text-neon-blue text-sm"></i></span>
+                            <div>
+                                <p class="font-bold text-white">Collaborative Planning</p>
+                                <p class="text-terminal-text text-sm">Understanding your goals, users, and vibe before writing code.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-neon-blue/20 flex items-center justify-center"><i class="fas fa-check text-neon-blue text-sm"></i></span>
+                            <div>
+                                <p class="font-bold text-white">Transparent Communication</p>
+                                <p class="text-terminal-text text-sm">Regular updates and feedback sessions so you're always in the loop.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-neon-green/20 flex items-center justify-center"><i class="fas fa-check text-neon-green text-sm"></i></span>
+                            <div>
+                                <p class="font-bold text-white">Quality Assurance</p>
+                                <p class="text-terminal-text text-sm">Testing across devices and browsers for a solid launch.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-neon-green/20 flex items-center justify-center"><i class="fas fa-check text-neon-green text-sm"></i></span>
+                            <div>
+                                <p class="font-bold text-white">Documentation</p>
+                                <p class="text-terminal-text text-sm">Clean code and project documentation for maintainability.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-neon-purple/20 flex items-center justify-center"><i class="fas fa-check text-neon-purple text-sm"></i></span>
+                            <div>
+                                <p class="font-bold text-white">Post-Launch Support</p>
+                                <p class="text-terminal-text text-sm">Ensuring everything runs smoothly after go-live.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Contact Form -->
+                <div class="terminal-window rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 hover-glow border border-gray-800">
+                    <h3 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-white">Select Options for Your Message</h3>
+                    <div class="flex gap-3 mb-6">
+                        <button type="button" class="msg-type-btn active" data-type="general">GENERAL</button>
+                        <button type="button" class="msg-type-btn" data-type="business">BUSINESS</button>
+                    </div>
+                    <form id="contact-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-terminal-text text-sm font-medium mb-1">First Name</label>
+                                <input type="text" name="firstName" class="contact-form-input w-full" placeholder="Your first name" required>
+                            </div>
+                            <div>
+                                <label class="block text-terminal-text text-sm font-medium mb-1">Last Name</label>
+                                <input type="text" name="lastName" class="contact-form-input w-full" placeholder="Your last name" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-terminal-text text-sm font-medium mb-1">Your Email</label>
+                            <input type="email" name="email" class="contact-form-input w-full" placeholder="email@example.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-terminal-text text-sm font-medium mb-1">Your Phone</label>
+                            <input type="tel" name="phone" class="contact-form-input w-full" placeholder="+963 ...">
+                        </div>
+                        <div>
+                            <label class="block text-terminal-text text-sm font-medium mb-1">Your Message</label>
+                            <textarea name="message" rows="4" class="contact-form-input w-full resize-none" placeholder="Tell me about your project or question..." required></textarea>
+                        </div>
+                        <div class="flex flex-col items-center gap-3 pt-2">
+                            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-lg font-semibold bg-gradient-to-r from-neon-blue to-neon-green text-dark-bg hover:opacity-90 transition-opacity shadow-lg min-h-[44px]">
+                                <i class="fas fa-paper-plane mr-2"></i>SEND MESSAGE
+                            </button>
+                            <a href="#" id="send-via-email-link" class="text-neon-blue hover:text-neon-green transition-colors text-sm">Send the same content via email</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Direct contact buttons below -->
+            <div class="max-w-2xl mx-auto mt-8 sm:mt-12">
+                <div class="terminal-window rounded-xl sm:rounded-2xl p-4 sm:p-6 hover-glow">
+                    <h3 class="text-base sm:text-lg font-bold mb-3 sm:mb-4 text-center text-terminal-text">Direct Contact</h3>
+                    <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
+                        <a href="mailto:alzaebak1000@gmail.com" class="contact-btn btn-email text-white font-medium">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email</span>
+                        </a>
+                        <a href="https://wa.me/963985381647" target="_blank" rel="noopener noreferrer" class="contact-btn btn-whatsapp text-white font-medium">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="https://github.com/ALZAEBAK" target="_blank" rel="noopener noreferrer" class="contact-btn btn-github text-white font-medium">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 sm:py-12 border-t border-gray-800">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center">
+                <div class="glitch-text mb-4 sm:mb-6 inline-block" data-text="<CodeCraft/>">
+                    <span class="text-xl sm:text-2xl font-bold font-mono text-white">&lt;<span class="text-code-blue">CodeCraft</span>/&gt;</span>
+                </div>
+                <p class="text-terminal-text text-sm sm:text-base mb-4 sm:mb-6 max-w-2xl mx-auto px-2">Crafting digital experiences with clean code and innovative solutions. Let's build something amazing together.</p>
+                
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-0 sm:space-x-6 mb-6 sm:mb-8">
+                    <a href="#" class="text-terminal-text hover:text-neon-blue transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-terminal-text hover:text-neon-green transition-colors">Terms of Service</a>
+                    <a href="#" class="text-terminal-text hover:text-neon-purple transition-colors">Cookie Policy</a>
+                </div>
+                
+                <div class="text-terminal-text text-xs sm:text-sm px-2">
+                    © <span id="current-year">2026</span> Nawar Alarbeed. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Define data
+        const projects = [
+            {
+                "id": 1,
+                "title": "E-Commerce Platform",
+                "description": "Scalable online marketplace with real-time inventory and payment processing.",
+                "tech": ["React", "Node.js", "Stripe API"],
+                "category": "Full-Stack"
+            },
+            {
+                "id": 2,
+                "title": "AI Analytics Dashboard",
+                "description": "Interactive dashboard for machine learning model monitoring and predictions.",
+                "tech": ["Python", "TensorFlow", "D3.js"],
+                "category": "AI/ML"
+            },
+            {
+                "id": 3,
+                "title": "Collaboration Tool",
+                "description": "Real-time document editing with WebSocket communication and version control.",
+                "tech": ["Vue.js", "Socket.io", "PostgreSQL"],
+                "category": "Real-time"
+            }
+        ];
+
+        const testimonials = [
+            {
+                "id": 1,
+                "name": "Sarah Johnson",
+                "role": "CTO, TechCorp",
+                "text": "Exceptional developer who consistently delivers beyond expectations.",
+                "rating": 5
+            },
+            {
+                "id": 2,
+                "name": "Michael Chen",
+                "role": "Product Manager, StartupX",
+                "text": "Transformed our vision into a scalable product.",
+                "rating": 5
+            },
+            {
+                "id": 3,
+                "name": "David Martinez",
+                "role": "Lead Developer, CodeMasters",
+                "text": "A true professional who brings innovation and efficiency.",
+                "rating": 5
+            }
+        ];
+
+        const skills = [
+            {
+                "category": "Frontend Development",
+                "skills": [
+                    { "name": "React", "percentage": 95 },
+                    { "name": "Vue.js", "percentage": 85 },
+                    { "name": "TypeScript", "percentage": 90 }
+                ]
+            },
+            {
+                "category": "Backend Development",
+                "skills": [
+                    { "name": "Node.js", "percentage": 92 },
+                    { "name": "Python", "percentage": 88 },
+                    { "name": "MongoDB", "percentage": 85 }
+                ]
+            },
+            {
+                "category": "DevOps & Cloud",
+                "skills": [
+                    { "name": "AWS", "percentage": 80 },
+                    { "name": "Docker", "percentage": 85 },
+                    { "name": "CI/CD", "percentage": 82 }
+                ]
+            }
+        ];
+
+        // DOM elements
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const currentYear = document.getElementById('current-year');
+        const roleRotator = document.getElementById('role-rotator');
+        const pixelOverlay = document.querySelector('.pixel-overlay');
+        const viewAllProjectsBtn = document.getElementById('view-all-projects-btn');
+
+        // Initialize current year
+        if (currentYear) {
+            currentYear.textContent = new Date().getFullYear();
+        }
+
+        // Simple role rotation animation in hero
+        if (roleRotator) {
+            const roles = [
+                'Full‑Stack Web Developer',
+                'AI Agent Developer',
+                'Mobile App Developer',
+                'Desktop App Creator',
+                'Vibe Coder'
+            ];
+            let roleIndex = 0;
+            const updateRole = () => {
+                roleRotator.textContent = roles[roleIndex];
+                roleIndex = (roleIndex + 1) % roles.length;
+            };
+            updateRole();
+            setInterval(updateRole, 2200);
+        }
+
+        // Dim rest of page with pixel overlay when hovering projects
+        document.addEventListener('DOMContentLoaded', () => {
+            const projectCards = document.querySelectorAll('.project-card');
+            let hoverCount = 0;
+            projectCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    hoverCount += 1;
+                    document.body.classList.add('projects-dim');
+                });
+                card.addEventListener('mouseleave', () => {
+                    hoverCount = Math.max(hoverCount - 1, 0);
+                    if (hoverCount === 0) {
+                        document.body.classList.remove('projects-dim');
+                    }
+                });
+            });
+
+            // View All Projects: reveal hidden extra projects once
+            if (viewAllProjectsBtn) {
+                viewAllProjectsBtn.addEventListener('click', () => {
+                    const extras = document.querySelectorAll('.extra-project.hidden');
+                    extras.forEach(card => card.classList.remove('hidden'));
+                    viewAllProjectsBtn.textContent = 'All Projects Loaded';
+                    viewAllProjectsBtn.disabled = true;
+                    viewAllProjectsBtn.classList.add('cursor-default', 'opacity-70');
+                });
+            }
+
+            // Contact form: message type GENERAL / BUSINESS
+            document.querySelectorAll('.msg-type-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.msg-type-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Contact form: send via WhatsApp
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const type = document.querySelector('.msg-type-btn.active');
+                    const msgType = type ? type.getAttribute('data-type') : 'general';
+                    const firstName = (this.querySelector('[name="firstName"]') || {}).value || '';
+                    const lastName = (this.querySelector('[name="lastName"]') || {}).value || '';
+                    const email = (this.querySelector('[name="email"]') || {}).value || '';
+                    const phone = (this.querySelector('[name="phone"]') || {}).value || '';
+                    const message = (this.querySelector('[name="message"]') || {}).value || '';
+                    const fullName = [firstName, lastName].filter(Boolean).join(' ');
+                    const text = `*نوع الرسالة:* ${msgType.toUpperCase()}\n*الاسم:* ${fullName}\n*البريد:* ${email}\n*الهاتف:* ${phone}\n\n*الرسالة:*\n${message}`;
+                    const url = 'https://wa.me/963985381647?text=' + encodeURIComponent(text);
+                    window.open(url, '_blank', 'noopener,noreferrer');
+                });
+            }
+
+            // Send same content via email link
+            const sendViaEmailLink = document.getElementById('send-via-email-link');
+            if (sendViaEmailLink) {
+                sendViaEmailLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const form = document.getElementById('contact-form');
+                    if (!form) return;
+                    const type = document.querySelector('.msg-type-btn.active');
+                    const msgType = type ? type.getAttribute('data-type') : 'general';
+                    const firstName = (form.querySelector('[name="firstName"]') || {}).value || '';
+                    const lastName = (form.querySelector('[name="lastName"]') || {}).value || '';
+                    const email = (form.querySelector('[name="email"]') || {}).value || '';
+                    const phone = (form.querySelector('[name="phone"]') || {}).value || '';
+                    const message = (form.querySelector('[name="message"]') || {}).value || '';
+                    const fullName = [firstName, lastName].filter(Boolean).join(' ');
+                    const subject = 'Contact from CodeCraft – ' + msgType.toUpperCase() + ' – ' + fullName;
+                    const body = `نوع الرسالة: ${msgType.toUpperCase()}\nالاسم: ${fullName}\nالبريد: ${email}\nالهاتف: ${phone}\n\nالرسالة:\n${message}`;
+                    const mailto = 'mailto:alzaebak1000@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+                    window.location.href = mailto;
+                });
+            }
+        });
+
+        // Mobile menu toggle
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                const icon = this.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                }
+            });
+        }
+
+        // Smooth scrolling function
+        function smoothScroll(event) {
+            event.preventDefault();
+            const targetId = event.currentTarget.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
+        }
+
+        // Add hover effect to all hover-glow elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const hoverGlowElements = document.querySelectorAll('.hover-glow');
+            hoverGlowElements.forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    this.style.transition = 'all 0.3s ease';
+                });
+            });
+        });
+
+        // Terminal typing effect
+        function typeTerminalText() {
+            const terminalElements = document.querySelectorAll('.typewriter');
+            terminalElements.forEach(element => {
+                const text = element.textContent;
+                element.textContent = '';
+                element.style.width = '0';
+                element.style.animation = 'terminal-typing 3.5s steps(40, end)';
+                
+                setTimeout(() => {
+                    element.textContent = text;
+                    element.style.width = '100%';
+                }, 3500);
+            });
+        }
+
+        // Initialize animations
+        typeTerminalText();
+
+        // Add scroll animation
+        window.addEventListener('scroll', function() {
+            const elements = document.querySelectorAll('.terminal-window');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight * 0.85) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize elements on page load
+        document.querySelectorAll('.terminal-window').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+
+        // Trigger initial animation
+        setTimeout(() => {
+            window.dispatchEvent(new Event('scroll'));
+        }, 100);
+    </script>
+
+    <!-- Hero matrix rain animation -->
+    <script>
+        window.addEventListener('load', () => {
+            const canvas = document.getElementById('hero-matrix-canvas');
+            const content = document.getElementById('hero-terminal-content');
+            if (!canvas || !content) return;
+
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const ratio = window.devicePixelRatio || 1;
+                canvas.width = rect.width * ratio;
+                canvas.height = rect.height * ratio;
+                ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            }
+
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const letters = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&*+-/';
+            const fontSize = 16;
+            let columns;
+            let drops;
+
+            function initRain() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                columns = Math.floor(rect.width / fontSize);
+                drops = Array(columns).fill(0);
+            }
+
+            initRain();
+
+            function draw() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.3)';
+                ctx.fillRect(0, 0, rect.width, rect.height);
+
+                ctx.fillStyle = '#00f3ff';
+                ctx.font = fontSize + 'px Fira Code, monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                    const x = i * fontSize;
+                    const y = drops[i] * fontSize;
+
+                    ctx.fillText(text, x, y);
+
+                    if (y > rect.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+
+            let animationId;
+            let startTime = null;
+            const ANIMATION_DURATION = 4000; // ms total
+            let revealStarted = false;
+
+            function startReveal() {
+                if (revealStarted) return;
+                revealStarted = true;
+
+                // إظهار المربع نفسه أولاً
+                content.classList.add('ready');
+
+                // إظهار الأسطر من الأسفل إلى الأعلى
+                const lines = Array.from(content.querySelectorAll('.terminal-line')).reverse();
+                let index = 0;
+
+                const revealNext = () => {
+                    if (index >= lines.length) return;
+                    lines[index].classList.add('visible');
+                    index += 1;
+                    setTimeout(revealNext, 220);
+                };
+
+                // بدء التسلسل بعد حركة المربع بقليل
+                setTimeout(revealNext, 200);
+            }
+
+            function animate(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const elapsed = timestamp - startTime;
+
+                draw();
+
+                if (elapsed < ANIMATION_DURATION) {
+                    animationId = requestAnimationFrame(animate);
+                } else {
+                    cancelAnimationFrame(animationId);
+
+                    canvas.style.transition = 'opacity 0.6s ease';
+                    canvas.style.opacity = '0';
+
+                    // بعد اختفاء المطر، ابدأ في إظهار الأسطر بالتسلسل
+                    setTimeout(startReveal, 200);
+                }
+            }
+
+            animationId = requestAnimationFrame(animate);
+        });
+    </script>
+</body>
+</html>
